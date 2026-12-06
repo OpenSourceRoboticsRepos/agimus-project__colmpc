@@ -61,3 +61,10 @@ Gotchas:
 - `tests/test_integration.py` is broken at HEAD (calls `Scene.create_scene(rmodel, cmodel, test)`, but `tests/scenes.py` defines `create_scene(self, cmodel, scene=1)`).
 - With these wheels, `solver.xs[i]` indexed directly from Python can return a dangling view (first coordinate reads 0); copy with `np.array(solver.xs)` first.
 - The prebuilt `ghcr.io/agimus-project/colmpc:base-latest` is stale (hpp-fcl + pinocchio 3.2, no `coal`).
+
+<!-- osrr-prebuilt-image -->
+- Prebuilt image (instead of building): the fork's GitHub Actions workflow (`.github/workflows/osrr-docker.yml`)
+  builds this Dockerfile on every push to `osrr-replication` and publishes it as a public package (linux/amd64):
+  `docker pull ghcr.io/opensourceroboticsrepos/agimus-project__colmpc:demo`
+  `docker tag ghcr.io/opensourceroboticsrepos/agimus-project__colmpc:demo osrr/agimus-project__colmpc:demo`
+  then use the same `docker run` command as above. The demo itself still runs locally (data/GPU as noted above).
