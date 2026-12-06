@@ -7,10 +7,10 @@ commit: d342c9d
 paper: Collision Avoidance in Model Predictive Control Using Velocity Damper
 languages: Python, C++
 ros: none
-upstream_docker: Dockerfile broken (base.sh: jrl-cmakemodules master breaks eigenpy 3.9.0, coal built without hpp-fcl compat, mim_solvers devel needs crocoddyl 3; pinned deps too old for HEAD; prebuilt ghcr base-latest stale)
+upstream_docker: "Dockerfile broken (base.sh: jrl-cmakemodules master breaks eigenpy 3.9.0, coal built without hpp-fcl compat, mim_solvers devel needs crocoddyl 3; pinned deps too old for HEAD; prebuilt ghcr base-latest stale)"
 replication_files: CLAUDE.md, docker/Dockerfile.demo, docker/demo/run_demo.sh, docker/demo/ocp_scenes.py
 base_image: ubuntu:22.04
-gpu_required: no
+gpu_required: "no"
 data: bundled
 demo: upstream unit tests + reaching OCP on the 3 paper scenes (Panda) without / with distance / with velocity-damper collision constraints, trajectories checked with coal distances
 run_command: docker build --progress=plain -f docker/Dockerfile.demo -t osrr/agimus-project__colmpc:demo . && docker run --rm --name osrr_colmpc osrr/agimus-project__colmpc:demo
@@ -20,7 +20,7 @@ fixes: replaced source-built pinned deps by cmeel/PyPI wheels (crocoddyl 3.2.1, 
 image_size: 1.85 GB
 build_minutes: 2
 work_minutes: 85
-date: 2026-12-04
+date: "2026-12-04"
 ---
 
 ## Summary
