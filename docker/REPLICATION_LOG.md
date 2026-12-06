@@ -96,7 +96,8 @@ scene 2 velocity: 102/14, 6/0, 14/1, 6/0, 5/0, 5/0, 5/0, 5/0, 5/0, 5/0
 ## How to reproduce
 
 ```bash
-cd /data/ecervera/OSRR/ICRA/2025/repos/agimus-project__colmpc
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/agimus-project__colmpc.git
+cd agimus-project__colmpc
 docker build --progress=plain -f docker/Dockerfile.demo -t osrr/agimus-project__colmpc:demo .
 docker run --rm --name osrr_colmpc osrr/agimus-project__colmpc:demo
 # upstream headless benchmark
